@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Slide System — Demo Deck</title>
+  <link rel="stylesheet" href="slide-system.css">
+</head>
+<body>
+
+<div class="slide-deck">
+
+  <!-- Cover -->
+  <section class="slide" data-layout="cover">
+    <div class="slide-content">
+      <p class="cover-to">AI Enterprise Builder — Portfolio</p>
+      <h1 class="cover-title">
+        HTML Slide System<br>
+        A zero-dependency<br>
+        browser-native deck engine
+      </h1>
+      <p class="cover-date">Demo deck · all content anonymized</p>
+    </div>
+  </section>
+
+  <!-- Section divider -->
+  <section class="slide" data-layout="section">
+    <div class="slide-content">
+      <h2 class="section-title">
+        What this deck<br>
+        demonstrates
+      </h2>
+    </div>
+  </section>
+
+  <!-- Agenda -->
+  <section class="slide" data-layout="content">
+    <header class="slide-header">
+      <div class="slide-title-group">
+        <h2 class="slide-title">Agenda</h2>
+      </div>
+      <span class="slide-number"></span>
+    </header>
+    <div class="slide-body">
+      <h3 class="section-heading">Contents</h3>
+      <ul class="bullet-list line-loose">
+        <li>The slide system itself <span class="text-brand">— how it works</span></li>
+        <li>Selected enterprise AI work <span class="text-brand">— anonymized</span></li>
+        <li class="level-2">Multi-agent plant data analysis</li>
+        <li class="level-2">RAG preprocessing pipeline (ark etl)</li>
+        <li class="level-2">Enterprise RAG for customer support</li>
+      </ul>
+      <div class="highlight-box mt-16">
+        Every example below uses synthetic data only. No client names, real data,
+        credentials, or proprietary source code are included.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span class="footer-confidential">Anonymized portfolio</span>
+    </footer>
+  </section>
+
+  <!-- The slide system -->
+  <section class="slide" data-layout="content">
+    <header class="slide-header">
+      <div class="slide-title-group">
+        <h2 class="slide-title">The slide system</h2>
+      </div>
+      <span class="slide-number"></span>
+    </header>
+    <div class="slide-body">
+      <h3 class="section-heading">Design goals</h3>
+      <div class="flex-row gap-lg mt-8">
+        <div class="diagram-box flex-col-1">
+          <span class="badge badge-blue">Zero deps</span>
+          <p class="text mt-8">Pure HTML + CSS + one small JS file. No framework, no build step.</p>
+        </div>
+        <div class="diagram-box flex-col-1">
+          <span class="badge badge-green">Keyboard-first</span>
+          <p class="text mt-8">Arrow keys, fullscreen (F), overview grid (O), deep-link by hash.</p>
+        </div>
+        <div class="diagram-box flex-col-1">
+          <span class="badge badge-orange">Export</span>
+          <p class="text mt-8">Pixel-accurate PDF export via headless Chromium (Puppeteer).</p>
+        </div>
+      </div>
+      <div class="highlight-box mt-16">
+        A fixed 1280&times;720 canvas is auto-scaled to any viewport via CSS transform,
+        so the same markup renders identically on screen and in exported PDF.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span class="footer-confidential">Anonymized portfolio</span>
+    </footer>
+  </section>
+
+  <!-- Case: multi-agent -->
+  <section class="slide" data-layout="content">
+    <header class="slide-header">
+      <div class="slide-title-group">
+        <h2 class="slide-title">Multi-agent plant data analysis</h2>
+      </div>
+      <span class="slide-number"></span>
+    </header>
+    <div class="slide-body">
+      <h3 class="section-heading">Planner + domain agents + tools</h3>
+      <div class="flex-row items-center gap-md mt-16">
+        <div class="diagram-box">User question</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Planner agent</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Domain agents</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Deterministic tools</div>
+      </div>
+      <ul class="bullet-list mt-16">
+        <li><span class="text-bold">Orchestrate, don't compute</span> — the LLM plans and explains; tools return numbers.</li>
+        <li><span class="text-bold">Self-service</span> — domain users get analyst-quality answers without a data scientist.</li>
+      </ul>
+    </div>
+    <footer class="slide-footer">
+      <span class="footer-confidential">Anonymized portfolio</span>
+    </footer>
+  </section>
+
+  <!-- Case: ark etl -->
+  <section class="slide" data-layout="content">
+    <header class="slide-header">
+      <div class="slide-title-group">
+        <h2 class="slide-title">RAG preprocessing pipeline</h2>
+      </div>
+      <span class="slide-number"></span>
+    </header>
+    <div class="slide-body">
+      <h3 class="section-heading">Quality starts before the model</h3>
+      <div class="flex-row items-center gap-sm mt-16">
+        <div class="diagram-box">Raw docs</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">LLM enrichment</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Metadata</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Semantic chunking</div>
+        <span class="diagram-arrow">&rarr;</span>
+        <div class="diagram-box">Vector / search index</div>
+      </div>
+      <div class="highlight-box mt-16">
+        Modular, configurable stages were re-applied across multiple engagements
+        by swapping configuration rather than rewriting logic.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span class="footer-confidential">Anonymized portfolio</span>
+    </footer>
+  </section>
+
+  <!-- Case: enterprise RAG impact -->
+  <section class="slide" data-layout="content">
+    <header class="slide-header">
+      <div class="slide-title-group">
+        <h2 class="slide-title">Enterprise RAG for customer support</h2>
+      </div>
+      <span class="slide-number"></span>
+    </header>
+    <div class="slide-body">
+      <h3 class="section-heading">Re-architecture on managed cloud services</h3>
+      <table class="slide-table mt-8">
+        <thead>
+          <tr><th>Concern</th><th>Approach</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Retrieval &amp; generation</td><td>Managed LLM + managed search, domain-tuned</td></tr>
+          <tr><td>Application &amp; edge</td><td>Managed app hosting behind an edge/security layer</td></tr>
+          <tr><td>State / data</td><td>Managed NoSQL store</td></tr>
+          <tr><td>Accuracy</td><td>Iterative retrieval &amp; prompt tuning with evaluation</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box mt-16">
+        Result: <span class="text-bold">~30% QA accuracy improvement</span> over the
+        client's prior in-house RAG, delivered to production.
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span class="footer-confidential">Anonymized portfolio</span>
+    </footer>
+  </section>
+
+  <!-- Closing -->
+  <section class="slide" data-layout="section">
+    <div class="slide-content">
+      <h2 class="section-title">
+        github.com/isseiM0312
+      </h2>
+    </div>
+  </section>
+
+</div>
+
+<script src="slide-system.js"></script>
+</body>
+</html>

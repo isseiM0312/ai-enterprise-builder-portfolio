@@ -1,0 +1,14 @@
+{
+  "name": "html-slide-system",
+  "version": "1.0.0",
+  "description": "Zero-dependency, browser-native HTML slide system with PDF export.",
+  "type": "module",
+  "scripts": {
+    "pdf": "node export-pdf.mjs demo.html"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^24.39.0"
+  }
+}

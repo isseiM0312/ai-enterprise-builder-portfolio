@@ -1,0 +1,1197 @@
+/* ============================================================
+   HTML SLIDE SYSTEM — Core CSS
+   A zero-dependency, browser-native slide design system
+   Slide canvas: 1280×720px (16:9), scaled via CSS transform
+   ============================================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap');
+
+/* ============================================================
+   1. DESIGN TOKENS (CSS Custom Properties)
+   ============================================================ */
+:root {
+  /* Canvas */
+  --slide-w: 1280;
+  --slide-h: 720;
+  --slide-aspect: calc(var(--slide-w) / var(--slide-h));
+
+  /* Brand Colors — neutral gray palette (#9e9e9e primary) */
+  --c-brand: #9e9e9e;
+  --c-brand-blue: #9e9e9e;   /* alias for compatibility */
+  --c-dark: #333333;
+  --c-dark-pure: #333333;
+  --c-light: #FFFFFF;
+  --c-light-2: #e8e8e8;
+  --c-gray: #666666;
+  --c-gray-text: #666666;
+  --c-border: #e8e8e8;
+  --c-bg: #e8e8e8;
+  --c-bg-subtle: #f2f2f2;
+
+  /* Accent Palette — neutral tones */
+  --c-accent-1: #888888;
+  --c-accent-2: #9e9e9e;
+  --c-accent-3: #757575;
+  --c-accent-4: #9e9e9e;
+  --c-accent-5: #888888;
+  --c-accent-6: #757575;
+
+  /* Semantic Colors */
+  --c-green: #4a7c4a;
+  --c-green-bg: #e8f0e8;
+  --c-blue-sem: #5a7a9e;
+  --c-blue-bg: #e8eef5;
+  --c-blue-bg-light: #f2f5f8;
+  --c-orange: #b36b00;
+  --c-purple: #7a5a9e;
+
+  /* Table Colors */
+  --c-table-header: #9e9e9e;
+  --c-table-row: #f2f2f2;
+  --c-table-border: #e8e8e8;
+
+  /* Typography — Inter, JetBrains Mono */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', var(--font-primary);
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-ui: var(--font-mono);
+
+  /* Spacing (px at 1280×720 canvas — matched to PPTX) */
+  --pad-slide-x: 76px;   /* 左余白（61→76: スクショ風にゆとり） */
+  --pad-slide-r: 36px;
+  --header-h: 87px;
+  --footer-h: 42px;
+
+  /* Transitions */
+  --transition-slide: 0.3s ease;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: #f2f2f2;
+  color: var(--c-dark-pure);
+  overflow: hidden;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   3. SLIDE VIEWPORT & SCALING
+   ============================================================ */
+.slide-deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--slide-w) * 1px);
+  height: calc(var(--slide-h) * 1px);
+  transform-origin: top left;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-slide), visibility 0s linear var(--transition-slide);
+  display: flex;
+  flex-direction: column;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--transition-slide), visibility 0s;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* ============================================================
+   4. LAYOUT: COVER SLIDE
+   ============================================================ */
+.slide[data-layout="cover"] {
+  background: linear-gradient(180deg, var(--c-light) 0%, var(--c-bg-subtle) 50%, var(--c-bg) 100%);
+  color: var(--c-dark-pure);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide[data-layout="cover"] .slide-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 55%;
+  transform: scale(1.3) translate(70px, 20px);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+/*
+ * COVER CONSTRAINTS:
+ *   - 宛先: 左上（控えめなサイズ）
+ *   - タイトル: 常に水平中央、垂直中央やや上
+ *   - 日付: 右寄せ、タイトル下
+ *   - ロゴ: 下部中央
+ *   - すべてのテキストは中央基調
+ */
+.slide[data-layout="cover"] .slide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 80px;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding-top: 80px;   /* タイトルブロックを下げて画面中央に */
+}
+
+.slide[data-layout="cover"] .cover-to {
+  font-size: 26px;
+  font-weight: 500;
+  text-align: left;
+  align-self: flex-start;
+  position: absolute;
+  top: 100px;
+  left: 80px;
+  color: var(--c-gray);
+}
+
+.slide[data-layout="cover"] .cover-title {
+  font-size: 44px;
+  font-weight: 500;   /* 700→500でやや細く */
+  line-height: 1.5;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.slide[data-layout="cover"] .cover-date {
+  position: absolute;
+  right: 80px;
+  bottom: 100px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--c-gray);
+}
+
+.slide[data-layout="cover"] .cover-logo {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 32px;
+  max-width: 280px;
+  object-fit: contain;
+  object-position: center;
+  color: var(--c-dark-pure);
+  z-index: 2;
+}
+
+.slide[data-layout="cover"] .cover-confidential {
+  position: absolute;
+  bottom: 14px;
+  right: 28px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--c-brand);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.slide[data-layout="cover"] .cover-confidential::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--c-brand);
+}
+
+/* ============================================================
+   5. LAYOUT: SECTION DIVIDER
+   ============================================================ */
+.slide[data-layout="section"] {
+  background: linear-gradient(180deg, var(--c-bg-subtle) 0%, var(--c-bg) 100%);
+  color: var(--c-dark-pure);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide[data-layout="section"] .slide-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.slide[data-layout="section"] .slide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1 1 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  padding: 60px;
+}
+
+/* Section title */
+.slide[data-layout="section"] .section-title {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 1000px;
+}
+
+/* ============================================================
+   6. LAYOUT: CONTENT SLIDE (main workhorse)
+   ============================================================ */
+.slide[data-layout="content"],
+.slide[data-layout="content-image"],
+.slide[data-layout="two-column"],
+.slide[data-layout="comparison"] {
+  background: var(--c-light);
+}
+
+/* --- Header bar --- */
+.slide-header {
+  flex: 0 0 var(--header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 24px 0 24px;
+  background: var(--c-light);
+  border-bottom: 1px solid var(--c-border);
+  position: relative;
+  z-index: 2;
+}
+
+.slide-header .header-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.slide-header .header-icon {
+  width: 29px;
+  height: 29px;
+  margin-left: 12px;
+  margin-right: 16px;
+  margin-top: 0;   /* align-items: center で縦揃え */
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* header accent bar when no icon */
+.slide-header:not(:has(.header-icon)) {
+  padding-left: 24px;
+  border-left: 4px solid var(--c-brand);
+}
+
+.slide-header .slide-title-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.slide-header .slide-title {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--c-dark-pure);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  z-index: 1;
+}
+
+.slide-header .slide-title:only-child {
+  padding-top: 0;
+}
+
+.slide-header .slide-subtitle {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--c-brand);
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+  margin-top: 1px;
+}
+
+.slide-header .slide-number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--c-gray);
+  position: relative;
+  z-index: 1;
+  min-width: 56px;
+  text-align: right;
+  margin-top: 0;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* --- Body area (上部余白はデフォで強め。爪っつめ時は .flush-top で例外) --- */
+.slide-body {
+  flex: 1;
+  min-width: 0;   /* flex 内で子要素の折り返しを許可 */
+  display: flex;
+  flex-direction: column;
+  padding: 56px var(--pad-slide-r) 8px var(--pad-slide-x);
+  overflow: hidden;
+  gap: 12px;
+}
+
+/* 例外的に上部余白を詰める（表や図が多く入るスライドなど） */
+.slide-body.flush-top {
+  padding-top: 18px;
+}
+
+/* --- Footer (separated by a top border) --- */
+.slide-footer {
+  flex: 0 0 var(--footer-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad-slide-r) 0 21px;
+  border-top: 1px solid var(--c-border);
+}
+
+.slide-footer .footer-logo {
+  height: 23px;
+  max-width: 180px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.slide-footer .footer-confidential {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--c-brand);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.slide-footer .footer-confidential::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--c-brand);
+}
+
+/* ============================================================
+   7. TYPOGRAPHY COMPONENTS
+   ============================================================ */
+
+/* Section header 【】 */
+.section-heading {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--c-dark-pure);
+  margin-bottom: 8px;
+}
+
+.section-heading::before { content: '【'; }
+.section-heading::after  { content: '】'; }
+
+/* Body text */
+.slide-body p,
+.slide-body .text {
+  font-size: 22px;
+  line-height: 1.65;
+  color: var(--c-dark-pure);
+}
+
+.text-small {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.text-medium {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.text-caption {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 目次など行間をゆったり */
+.line-loose {
+  line-height: 2.0 !important;
+}
+
+.text-green {
+  color: var(--c-green);
+}
+
+.text-blue {
+  color: var(--c-blue-sem);
+}
+
+.text-orange {
+  color: var(--c-orange);
+}
+
+.text-purple {
+  color: var(--c-purple);
+}
+
+.text-brand {
+  color: var(--c-brand-blue);
+}
+
+.text-bold {
+  font-weight: 700;
+}
+
+/* ============================================================
+   8. BULLET LISTS
+   ============================================================ */
+/* Bullet list */
+.bullet-list {
+  list-style: none;
+  padding: 0 0 0 1.5em;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.65;
+}
+
+.bullet-list li {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.bullet-list li::before {
+  content: '●';
+  display: inline;
+  font-size: 0.6em;
+  color: var(--c-dark-pure);
+  margin-right: 0.9em;
+  vertical-align: 0.15em;
+}
+
+ol.bullet-list {
+  counter-reset: bullet-ol;
+}
+
+ol.bullet-list > li {
+  counter-increment: bullet-ol;
+}
+
+ol.bullet-list > li::before {
+  content: counter(bullet-ol) '.';
+  font-size: 1em;
+  font-weight: 600;
+  margin-right: 0.55em;
+  vertical-align: 0;
+}
+
+ol.bullet-list > li.level-2::before {
+  content: counter(bullet-ol) '.';
+}
+
+.bullet-list .level-2 {
+  padding-left: 3em;
+}
+
+.bullet-list .level-2::before {
+  content: '○';
+}
+
+.bullet-list .level-3 {
+  padding-left: 4.5em;
+}
+
+.bullet-list .level-3::before {
+  content: '■';
+  font-size: 0.5em;
+}
+
+/* ============================================================
+   9. TABLES
+   ============================================================ */
+.slide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.slide-table th {
+  background: var(--c-table-header);
+  color: var(--c-light);
+  font-weight: 600;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--c-table-border);
+}
+
+.slide-table td {
+  background: var(--c-table-row);
+  padding: 8px 12px;
+  border: 1px solid var(--c-table-border);
+  vertical-align: top;
+}
+
+.slide-table tr.row-green td {
+  background: var(--c-green-bg);
+  color: var(--c-green);
+}
+
+.slide-table tr.row-blue td {
+  background: var(--c-blue-bg);
+  color: var(--c-blue-sem);
+}
+
+.slide-table tr.row-blue-light td {
+  background: var(--c-blue-bg-light);
+}
+
+/* ============================================================
+   10. FLEX LAYOUT UTILITIES
+   ============================================================ */
+
+/* Two-column layout */
+.flex-row {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.flex-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flex-col-2 { flex: 2; }
+.flex-col-3 { flex: 3; }
+
+/* Content + Image split */
+.flex-row.content-image .flex-col:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-row.content-image .flex-col:last-child img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Gap variants */
+.gap-sm  { gap: 8px; }
+.gap-md  { gap: 16px; }
+.gap-lg  { gap: 24px; }
+.gap-xl  { gap: 32px; }
+
+/* Alignment */
+.items-center   { align-items: center; }
+.items-start    { align-items: flex-start; }
+.items-end      { align-items: flex-end; }
+.items-stretch  { align-items: stretch; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+
+/* ============================================================
+   11. BADGE / TAG
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-size: 18px;   /* 20÷1.1 */
+  font-weight: 600;
+  border: 2px dashed;
+  white-space: nowrap;
+}
+
+.badge-blue {
+  background: var(--c-blue-bg);
+  border-color: var(--c-dark);
+  color: #1C4587;
+}
+
+.badge-green {
+  background: var(--c-green-bg);
+  border-color: var(--c-green);
+  color: var(--c-green);
+}
+
+.badge-orange {
+  background: #FFF2CC;
+  border-color: var(--c-orange);
+  color: #7F6000;
+}
+
+/* ============================================================
+   12. SHAPES & DIAGRAM COMPONENTS
+   ============================================================ */
+.diagram-box {
+  border: 2px dashed var(--c-table-border);
+  border-radius: 4px;
+  padding: 16px 20px;
+  font-size: 18px;
+  line-height: 1.5;
+  background: rgba(255,255,255,0.8);
+}
+
+.diagram-box.box-green {
+  border-color: var(--c-green);
+  background: rgba(217,234,211,0.3);
+}
+
+.diagram-box.box-blue {
+  border-color: var(--c-brand-blue);
+  background: rgba(201,218,248,0.3);
+}
+
+.diagram-box.box-orange {
+  border-color: var(--c-orange);
+  background: rgba(255,242,204,0.3);
+}
+
+.diagram-box.box-purple {
+  border-color: var(--c-purple);
+  background: rgba(217,210,233,0.3);
+}
+
+.diagram-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-table-header);
+  font-size: 20px;
+}
+
+.diagram-arrow.diagram-arrow-lg {
+  font-size: 24px;   /* 比較スライドの矢印用 */
+}
+
+.diagram-arrow.diagram-arrow-xl {
+  font-size: 32px;   /* 大型矢印・双方向記号用 */
+}
+
+/* 図プレースホルダー（図作成は Pencil/draw.io MCP にパス） */
+.diagram-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  background: var(--c-light-2);
+  border: 2px dashed var(--c-table-border);
+  border-radius: 8px;
+  color: var(--c-gray-text);
+  font-size: 22px;
+  text-align: center;
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.diagram-placeholder .placeholder-text,
+.diagram-placeholder .placeholder-label {
+  max-width: 90%;
+}
+
+/* 体制/組織図プレースホルダー（draw.io 系描画 agent 向け） */
+.org-chart-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  background: var(--c-light-2);
+  border: 2px dashed var(--c-table-border);
+  border-radius: 8px;
+  color: var(--c-gray-text);
+  font-size: 22px;
+  text-align: center;
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.org-chart-placeholder .placeholder-label {
+  max-width: 90%;
+}
+
+/* Org chart node */
+.org-node {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-light-2);
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 100px;
+}
+
+.org-node .org-role {
+  background: var(--c-light-2);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.org-node .org-name {
+  background: var(--c-light);
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* --- Scope Flow Diagram (スコープ・フロー図) ---
+ * 新規PJ/既存PJ × 4工程のマトリクス型フローダイアグラム。
+ * 制約: 左に行ラベル、上に列ヘッダー、セル間に矢印、色分けダッシュボックス。
+ *
+ * 使用例:
+ *   <div class="scope-flow-diagram">
+ *     <div class="scope-flow-header"><span>列1</span><span>列2</span>...</div>
+ *     <div class="scope-flow-row">
+ *       <span class="scope-flow-label">行ラベル</span>
+ *       <div class="scope-flow-cells">
+ *         <div class="scope-flow-box box-green">内容</div>
+ *         <span class="scope-flow-arrow">▶</span>
+ *         ...
+ *       </div>
+ *     </div>
+ *   </div>
+ */
+.scope-flow-diagram {
+  margin: 8px 0 6px;
+}
+
+.scope-flow-header {
+  display: flex;
+  align-items: flex-end;
+  margin-left: 120px;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.scope-flow-header span {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-dark-pure);
+}
+
+.scope-flow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scope-flow-row:last-child {
+  margin-bottom: 0;
+}
+
+.scope-flow-label {
+  flex: 0 0 110px;
+  background: var(--c-table-header);
+  color: var(--c-light);
+  padding: 8px 14px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.scope-flow-cells {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scope-flow-box {
+  flex: 1;
+  border: 2.5px dashed;
+  border-radius: 6px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.scope-flow-box.box-green {
+  border-color: var(--c-green);
+  background: rgba(217,234,211,0.25);
+  color: var(--c-green);
+}
+
+.scope-flow-box.box-blue {
+  border-color: var(--c-brand-blue);
+  background: rgba(201,218,248,0.25);
+  color: #0a6ebd;
+}
+
+.scope-flow-box.box-orange {
+  border-color: var(--c-orange);
+  background: rgba(255,242,204,0.25);
+  color: #b36b00;
+}
+
+.scope-flow-box.box-purple {
+  border-color: var(--c-purple);
+  background: rgba(217,210,233,0.25);
+  color: var(--c-purple);
+}
+
+.scope-flow-box.na {
+  border: none;
+  background: #eee;
+  color: #999;
+}
+
+.scope-flow-arrow {
+  flex: 0 0 auto;
+  font-size: 20px;
+  color: var(--c-table-header);
+  line-height: 1;
+}
+
+.scope-flow-connectors {
+  display: flex;
+  align-items: center;
+  margin-left: 120px;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.scope-flow-connectors span {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-table-header);
+}
+
+.scope-flow-connectors .scope-flow-spacer {
+  flex: 0 0 20px;
+}
+
+/* ============================================================
+   13. CONTENT AREA MODIFIERS & TEMPLATE CONSTRAINTS
+   ============================================================
+
+   ┌─────────────────────────────────────────────────────────┐
+   │ TEMPLATE CONSTRAINT MATRIX                             │
+   │                                                         │
+   │ cover:        中央揃え / タイトル36px / 宛先20px        │
+   │ section:      中央揃え / タイトル30px / 背景暗          │
+   │ content:      左揃え / 見出し31px / 本文29px            │
+   │   .dense:     左揃え / 見出し29px / 本文25px / gap狭    │
+   │   .centered:  中央揃え / 結論スライド向き               │
+   │ two-column:   左揃え / 2カラムflex / 均等割             │
+   │ content-image:左揃え / テキスト+画像の横並び            │
+   │ comparison:   左揃え / 見出し付き2カラム比較            │
+   └─────────────────────────────────────────────────────────┘ */
+
+/* Scrollable content (safety valve) */
+.slide-body.scrollable {
+  overflow-y: auto;
+}
+
+/* Centered content (for conclusion/summary slides) */
+.slide-body.centered {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Dense content (data-heavy / 箇条書き多め) */
+.slide-body.dense {
+  gap: 4px;
+  padding-top: 20px;
+}
+
+.slide-body.dense .bullet-list {
+  font-size: 22px;
+  line-height: 1.65;
+}
+
+.slide-body.dense .section-heading {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.slide-body.dense p,
+.slide-body.dense .text {
+  font-size: 22px;
+  line-height: 1.65;
+}
+
+/* Sub-heading (bold text between bullets) */
+.sub-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-dark-pure);
+  margin-top: 10px;
+  margin-bottom: 2px;
+}
+
+.slide-body.dense .sub-heading {
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+/* Link styling (blue underline like the original PPTX) */
+.slide-body a {
+  color: var(--c-brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ============================================================
+   14. NAVIGATION UI (injected by JS)
+   ============================================================ */
+.slide-nav {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0,0,0,0.7);
+  padding: 8px 20px;
+  border-radius: 24px;
+  z-index: 9999;
+  font-family: var(--font-ui);
+  color: var(--c-light);
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.slide-deck:hover .slide-nav,
+.slide-nav:focus-within {
+  opacity: 1;
+}
+
+.slide-nav button {
+  background: none;
+  border: none;
+  color: var(--c-light);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.slide-nav button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.slide-nav .nav-counter {
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Progress bar */
+.slide-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--c-brand-blue);
+  z-index: 9999;
+  transition: width 0.3s ease;
+}
+
+/* ============================================================
+   15. PRINT / EXPORT STYLES
+   ============================================================ */
+@media print {
+  body {
+    background: white;
+    overflow: visible;
+  }
+
+  .slide-deck {
+    overflow: visible;
+  }
+
+  .slide {
+    position: relative !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16/9;
+  }
+
+  .slide-nav,
+  .slide-progress {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   16. RESPONSIVE SCALING
+   (handled by JS, but fallback for no-JS)
+   ============================================================ */
+@media (max-width: 1280px) {
+  .slide {
+    transform: scale(calc(100vw / (var(--slide-w) * 1px)));
+  }
+}
+
+/* ============================================================
+   17. UTILITY CLASSES
+   ============================================================ */
+.mt-auto { margin-top: auto; }
+.mb-auto { margin-bottom: auto; }
+.ml-auto { margin-left: auto; }
+.mr-auto { margin-right: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+.mt-0  { margin-top: 0; }
+.mt-4  { margin-top: 4px; }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+
+.mb-0  { margin-bottom: 0; }
+.mb-4  { margin-bottom: 4px; }
+.mb-8  { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+
+.p-8   { padding: 8px; }
+.p-16  { padding: 16px; }
+.p-24  { padding: 24px; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.hidden { display: none; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* Divider line */
+.divider {
+  border: none;
+  border-top: 1px solid var(--c-light-2);
+  margin: 8px 0;
+}
+
+/* Highlight box */
+.highlight-box {
+  background: var(--c-blue-bg-light);
+  border-left: 4px solid var(--c-brand-blue);
+  padding: 16px 24px;
+  border-radius: 0 4px 4px 0;
+  font-size: 23px;   /* 25÷1.1 */
+  line-height: 1.6;
+}
+
+/* Number circle */
+.num-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-brand-blue);
+  color: var(--c-light);
+  font-size: 14px;   /* 12×1.2 */
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* まとめスライド等の大きめ番号 */
+.num-circle.num-circle-lg {
+  width: 48px;
+  height: 48px;
+  font-size: 22px;   /* 20×1.2 */
+}
+
+/* Inline code */
+code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  background: #f0f0f0;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+  color: var(--c-green);
+}

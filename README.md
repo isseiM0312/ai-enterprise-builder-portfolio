@@ -55,15 +55,28 @@ Each case study follows the same structure:
 │   ├── llm-native-development-flow.md
 │   ├── ark-etl-flow.md
 │   └── enterprise-rag-architecture.md
-└── samples/                    # Synthetic data & mock tooling (no real data)
-    ├── synthetic-input.md
-    ├── synthetic-output.md
-    └── mock-tools.py
+├── samples/                    # Synthetic data & mock tooling (no real data)
+│   ├── synthetic-input.md
+│   ├── synthetic-output.md
+│   └── mock-tools.py
+└── slides/                     # Zero-dependency HTML slide system + synthetic demo deck
+    ├── slide-system.css
+    ├── slide-system.js
+    ├── export-pdf.mjs
+    ├── demo.html
+    ├── package.json
+    └── README.md
 ```
 
 The Mermaid diagrams render directly on GitHub. The `samples/` directory contains
 only fabricated examples used to illustrate input/output shapes and function-calling
 patterns — none of it reflects real customer documents, data, or proprietary code.
+
+The [`slides/`](slides/) directory is a small engineering artifact: a zero-dependency,
+browser-native **HTML slide system** I built (keyboard navigation, overview grid,
+auto-scaling, and PDF export), shipped here as the **sanitized engine plus a synthetic
+demo deck**. The company-branded template, brand assets, the document-to-slide
+generation pipeline, and all client decks are intentionally excluded.
 
 ---
 
